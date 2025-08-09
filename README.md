@@ -1,60 +1,57 @@
-# 🤖 UR5 Robot Arm Project (Python-Based 6DOF Manipulator)
+# UR5 Robot Trajectory Optimization
 
-## 📌 Overview
+This project is a simulation environment for the UR5 robotic arm. It focuses on optimizing the robot's joint angles to achieve a desired end-effector force and position, and then visualizing the resulting trajectory.
 
-This project involves modeling, simulating, and visualizing the motion of a **6-DOF UR5 robotic arm** using Python. I implemented both **forward and inverse kinematics**, along with **trajectory planning** and **data visualization** for analyzing motion and control performance.
+## Features
 
----
+- **Forward Kinematics:** Calculates the end-effector's position based on the joint angles using the Denavit-Hartenberg (DH) parameters.
+- **Trajectory Optimization:** Utilizes `scipy.optimize` to find the optimal joint angles that minimize a cost function, which includes factors like torque approximation and achieving a desired end-effector force.
+- **Trajectory Simulation:** Simulates the movement of the robot's joints from an initial configuration to a final, optimized configuration.
+- **Visualization:** Plots the trajectory of the end-effector and the movement of each joint over time using `matplotlib`.
 
-## 🧠 Key Objectives
+## How it Works
 
-- Model the **UR5 robot’s kinematics** using Python libraries.
-- Simulate both **forward** and **inverse kinematics**.
-- Generate and visualize joint trajectories and end-effector paths.
-- Recreate and analyze **6 core plots**.
-- Lay the groundwork for **advanced control strategies** like RNN or Kriging.
+The simulation is orchestrated by `main.py` and follows these steps:
 
----
+1.  **Initialization:** An initial set of joint angles and a desired end-effector force are defined in `main.py`.
+2.  **Optimization:** The `optimize_joint_angles` function from `optimization.py` is called. This function uses the SLSQP (Sequential Least Squares Programming) optimization method to find the set of joint angles that best meets the desired criteria (position and force).
+3.  **Simulation:** Once the optimal joint angles are determined, the `simulate_joint_movements` function creates a series of intermediate joint configurations, effectively generating a smooth path from the initial to the final state.
+4.  **Visualization:** The generated trajectories are then passed to the plotting functions in `plot_trajectory.py`. Two plots are generated:
+    - The trajectory of the end-effector in 2D space.
+    - The angle of each joint over the course of the simulation.
 
-## ⚙️ Tools & Technologies
+## Installation
 
-- **Python 3.11+**
-- [`numpy`](https://numpy.org/), [`sympy`](https://www.sympy.org): For numerical & symbolic math.
-- [`matplotlib`](https://matplotlib.org/): For plotting joint trajectories and 3D paths.
-- [`spatialmath`](https://petercorke.com/toolboxes/spatial-math-toolbox/), [`roboticstoolbox-python`](https://github.com/petercorke/roboticstoolbox-python): For UR5 modeling (or custom DH parameter implementation).
-- **VS Code**: My main IDE for development.
+To run this simulation, you need Python and the following libraries:
 
----
+- `numpy`
+- `scipy`
+- `matplotlib`
 
-## 📈 Main Outputs
+You can install these dependencies using pip:
 
-- 🧩 **Joint angle vs. time plots** for all 6 UR5 joints.
-- 🌀 **End-effector trajectory in 3D Cartesian space**.
-- 📉 **Velocity and error profiles** for control evaluation.
-- 📊 Clean, labeled subplots resembling research publications like `xu2020`.
+```bash
+pip install numpy scipy matplotlib
+```
 
----
+## Usage
 
-## 🧠 My Role
+To run the simulation, simply execute the `main.py` script from your terminal:
 
-- Built the UR5 manipulator model using **Denavit–Hartenberg (DH) parameters**.
-- Implemented **custom inverse kinematics** logic (or optionally used `roboticstoolbox`).
-- Developed simulation and trajectory planning pipelines.
-- Visualized outputs including:
-  - Joint angle plots
-  - End-effector paths in 3D
-  - Comparative plots of desired vs. actual motion
+```bash
+python main.py
+```
 
----
+The script will print the optimized joint angles to the console and then display the plots for the end-effector and joint trajectories.
 
-## 🚀 Applications & Future Scope
+## File Descriptions
 
-- Extendable to **real-time robot control** via Python-ROS bridge.
-- Foundation for:
-  - 🤝 **Human-robot collaboration**
-  - 🥽 **VR-based robot teleoperation**
-  - 🧠 **AI-integrated motion-force control** (Kriging or RNN)
+- **`main.py`**: The main entry point for the simulation. It sets the initial parameters, calls the optimization and simulation functions, and triggers the plotting.
+- **`ur5_kinematics.py`**: Contains the core kinematic model of the UR5 robot, including the DH parameters and functions for forward kinematics.
+- **`optimization.py`**: Implements the optimization logic to find the best joint angles based on a cost function and constraints.
+- **`plot_trajectory.py`**: Provides functions for visualizing the simulation results, including the end-effector path and joint movements.
+- **`__pycache__/`**: Directory for Python's cached bytecode. It is not part of the source code.
+- **`README.md`**: This file.
 
 ---
-
-> 📬 Feel free to reach out or collaborate via [hjniazi2001@gmail.com](mailto:hjniazi2001@gmail.com)
+*This README was generated by an AI assistant.*
